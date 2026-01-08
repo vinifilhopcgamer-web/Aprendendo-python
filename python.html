@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial Completo de Python</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #666;
+            font-size: 1.2em;
+        }
+
+        nav {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        nav a {
+            color: #667eea;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 2em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #764ba2;
+            margin: 25px 0 15px 0;
+            font-size: 1.5em;
+        }
+
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            overflow-x: auto;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .code-block code {
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+        }
+
+        .output {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 4px solid #4caf50;
+        }
+
+        .note {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #ffc107;
+        }
+
+        .tip {
+            background: #d1ecf1;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #17a2b8;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+        }
+
+        footer {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+            }
+            
+            header h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🐍 Tutorial Completo de Python</h1>
+            <p>Aprenda Python do básico ao avançado</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="#intro">Introdução</a></li>
+                <li><a href="#variaveis">Variáveis</a></li>
+                <li><a href="#tipos">Tipos de Dados</a></li>
+                <li><a href="#operadores">Operadores</a></li>
+                <li><a href="#estruturas">Estruturas</a></li>
+                <li><a href="#funcoes">Funções</a></li>
+                <li><a href="#listas">Listas</a></li>
+                <li><a href="#dicionarios">Dicionários</a></li>
+                <li><a href="#classes">Classes</a></li>
+            </ul>
+        </nav>
+
+        <section id="intro" class="section">
+            <h2>📚 Introdução ao Python</h2>
+            <p>Python é uma linguagem de programação de alto nível, interpretada e de propósito geral. Criada por Guido van Rossum em 1991, é conhecida por sua sintaxe clara e legível.</p>
+            
+            <h3>Por que aprender Python?</h3>
+            <ul>
+                <li>✅ Sintaxe simples e fácil de aprender</li>
+                <li>✅ Grande comunidade e bibliotecas poderosas</li>
+                <li>✅ Versatilidade: web, IA, ciência de dados, automação</li>
+                <li>✅ Alto nível de demanda no mercado</li>
+            </ul>
+
+            <h3>Seu primeiro programa</h3>
+            <div class="code-block"><code>print("Olá, Mundo!")</code></div>
+            <div class="output">Saída: Olá, Mundo!</div>
+        </section>
+
+        <section id="variaveis" class="section">
+            <h2>📦 Variáveis e Atribuições</h2>
+            <p>Variáveis são containers para armazenar dados. Em Python, você não precisa declarar o tipo da variável.</p>
+
+            <div class="code-block"><code># Declaração de variáveis
+nome = "João"
+idade = 25
+altura = 1.75
+é_estudante = True
+
+# Atribuição múltipla
+x, y, z = 10, 20, 30
+
+# Mesma valor para múltiplas variáveis
+a = b = c = 100</code></div>
+
+            <div class="note">
+                <strong>📌 Nota:</strong> Nomes de variáveis devem começar com letra ou underscore (_), e podem conter letras, números e underscores.
+            </div>
+        </section>
+
+        <section id="tipos" class="section">
+            <h2>🔢 Tipos de Dados</h2>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tipo</th>
+                        <th>Descrição</th>
+                        <th>Exemplo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>int</strong></td>
+                        <td>Números inteiros</td>
+                        <td>42, -17, 0</td>
+                    </tr>
+                    <tr>
+                        <td><strong>float</strong></td>
+                        <td>Números decimais</td>
+                        <td>3.14, -0.5, 2.0</td>
+                    </tr>
+                    <tr>
+                        <td><strong>str</strong></td>
+                        <td>Texto (strings)</td>
+                        <td>"Python", 'Olá'</td>
+                    </tr>
+                    <tr>
+                        <td><strong>bool</strong></td>
+                        <td>Booleano</td>
+                        <td>True, False</td>
+                    </tr>
+                    <tr>
+                        <td><strong>list</strong></td>
+                        <td>Lista mutável</td>
+                        <td>[1, 2, 3]</td>
+                    </tr>
+                    <tr>
+                        <td><strong>tuple</strong></td>
+                        <td>Tupla imutável</td>
+                        <td>(1, 2, 3)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>dict</strong></td>
+                        <td>Dicionário</td>
+                        <td>{"nome": "Ana"}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>set</strong></td>
+                        <td>Conjunto</td>
+                        <td>{1, 2, 3}</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Conversão de Tipos</h3>
+            <div class="code-block"><code># Conversões
+numero_str = "42"
+numero_int = int(numero_str)  # Converte para inteiro
+numero_float = float(numero_str)  # Converte para float
+
+idade = 25
+idade_str = str(idade)  # Converte para string
+
+# Verificar tipo
+print(type(numero_int))  # &lt;class 'int'&gt;</code></div>
+        </section>
+
+        <section id="operadores" class="section">
+            <h2>➕ Operadores</h2>
+            
+            <h3>Operadores Aritméticos</h3>
+            <div class="code-block"><code>a = 10
+b = 3
+
+soma = a + b        # 13
+subtracao = a - b   # 7
+multiplicacao = a * b  # 30
+divisao = a / b     # 3.333...
+divisao_inteira = a // b  # 3
+resto = a % b       # 1
+potencia = a ** b   # 1000</code></div>
+
+            <h3>Operadores de Comparação</h3>
+            <div class="code-block"><code>x = 5
+y = 10
+
+igual = x == y          # False
+diferente = x != y      # True
+maior = x > y           # False
+menor = x < y           # True
+maior_igual = x >= y    # False
+menor_igual = x <= y    # True</code></div>
+
+            <h3>Operadores Lógicos</h3>
+            <div class="code-block"><code>a = True
+b = False
+
+e_logico = a and b   # False
+ou_logico = a or b   # True
+negacao = not a      # False</code></div>
+        </section>
+
+        <section id="estruturas" class="section">
+            <h2>🔄 Estruturas de Controle</h2>
+            
+            <h3>If, Elif, Else</h3>
+            <div class="code-block"><code>idade = 18
+
+if idade < 18:
+    print("Menor de idade")
+elif idade == 18:
+    print("Acabou de fazer 18 anos")
+else:
+    print("Maior de idade")</code></div>
+
+            <h3>Loop For</h3>
+            <div class="code-block"><code># Iterar sobre uma lista
+frutas = ["maçã", "banana", "laranja"]
+for fruta in frutas:
+    print(fruta)
+
+# Range
+for i in range(5):  # 0 a 4
+    print(i)
+
+# Range com início e fim
+for i in range(2, 8):  # 2 a 7
+    print(i)
+
+# Range com passo
+for i in range(0, 10, 2):  # 0, 2, 4, 6, 8
+    print(i)</code></div>
+
+            <h3>Loop While</h3>
+            <div class="code-block"><code>contador = 0
+while contador < 5:
+    print(contador)
+    contador += 1
+
+# Break e Continue
+for i in range(10):
+    if i == 3:
+        continue  # Pula para próxima iteração
+    if i == 7:
+        break  # Sai do loop
+    print(i)</code></div>
+        </section>
+
+        <section id="funcoes" class="section">
+            <h2>⚙️ Funções</h2>
+            <p>Funções são blocos de código reutilizáveis que executam uma tarefa específica.</p>
+
+            <h3>Definindo Funções</h3>
+            <div class="code-block"><code># Função simples
+def saudacao():
+    print("Olá!")
+
+saudacao()
+
+# Função com parâmetros
+def saudacao_personalizada(nome):
+    print(f"Olá, {nome}!")
+
+saudacao_personalizada("Maria")
+
+# Função com retorno
+def soma(a, b):
+    return a + b
+
+resultado = soma(5, 3)  # 8</code></div>
+
+            <h3>Parâmetros Padrão</h3>
+            <div class="code-block"><code>def potencia(base, expoente=2):
+    return base ** expoente
+
+print(potencia(3))      # 9 (3²)
+print(potencia(3, 3))   # 27 (3³)</code></div>
+
+            <h3>Args e Kwargs</h3>
+            <div class="code-block"><code># *args - múltiplos argumentos
+def soma_todos(*numeros):
+    return sum(numeros)
+
+print(soma_todos(1, 2, 3, 4, 5))  # 15
+
+# **kwargs - argumentos nomeados
+def dados_pessoa(**info):
+    for chave, valor in info.items():
+        print(f"{chave}: {valor}")
+
+dados_pessoa(nome="João", idade=30, cidade="São Paulo")</code></div>
+
+            <h3>Funções Lambda</h3>
+            <div class="code-block"><code># Função anônima de uma linha
+quadrado = lambda x: x ** 2
+print(quadrado(5))  # 25
+
+# Usado com map, filter
+numeros = [1, 2, 3, 4, 5]
+quadrados = list(map(lambda x: x ** 2, numeros))
+pares = list(filter(lambda x: x % 2 == 0, numeros))</code></div>
+        </section>
+
+        <section id="listas" class="section">
+            <h2>📋 Listas</h2>
+            <p>Listas são coleções ordenadas e mutáveis de elementos.</p>
+
+            <h3>Criando e Manipulando Listas</h3>
+            <div class="code-block"><code># Criar lista
+frutas = ["maçã", "banana", "laranja"]
+numeros = [1, 2, 3, 4, 5]
+mista = [1, "texto", 3.14, True]
+
+# Acessar elementos
+primeiro = frutas[0]   # "maçã"
+ultimo = frutas[-1]    # "laranja"
+
+# Modificar
+frutas[1] = "morango"
+
+# Adicionar elementos
+frutas.append("uva")        # Adiciona no final
+frutas.insert(1, "pera")    # Adiciona na posição 1
+
+# Remover elementos
+frutas.remove("maçã")       # Remove por valor
+elemento = frutas.pop()     # Remove e retorna o último
+elemento = frutas.pop(0)    # Remove e retorna da posição 0
+del frutas[1]               # Remove da posição 1</code></div>
+
+            <h3>Métodos Úteis</h3>
+            <div class="code-block"><code>numeros = [3, 1, 4, 1, 5, 9, 2]
+
+# Ordenar
+numeros.sort()              # Ordena a lista
+ordenada = sorted(numeros)  # Retorna nova lista ordenada
+
+# Reverter
+numeros.reverse()
+
+# Informações
+tamanho = len(numeros)
+conta = numeros.count(1)    # Conta ocorrências de 1
+indice = numeros.index(4)   # Retorna índice do primeiro 4
+
+# Fatiamento (slicing)
+sublista = numeros[1:4]     # Elementos de índice 1 a 3
+sublista = numeros[:3]      # Primeiros 3 elementos
+sublista = numeros[2:]      # Do índice 2 até o fim
+sublista = numeros[::2]     # Elementos em posições pares</code></div>
+
+            <h3>List Comprehension</h3>
+            <div class="code-block"><code># Criar lista de quadrados
+quadrados = [x**2 for x in range(10)]
+
+# Com condição
+pares = [x for x in range(20) if x % 2 == 0]
+
+# Mais complexo
+matriz = [[i*j for j in range(5)] for i in range(5)]</code></div>
+        </section>
+
+        <section id="dicionarios" class="section">
+            <h2>📖 Dicionários</h2>
+            <p>Dicionários armazenam pares de chave-valor.</p>
+
+            <div class="code-block"><code># Criar dicionário
+pessoa = {
+    "nome": "João",
+    "idade": 30,
+    "cidade": "São Paulo"
+}
+
+# Acessar valores
+nome = pessoa["nome"]
+idade = pessoa.get("idade")  # Método seguro
+
+# Adicionar/Modificar
+pessoa["profissao"] = "Programador"
+pessoa["idade"] = 31
+
+# Remover
+del pessoa["cidade"]
+profissao = pessoa.pop("profissao")
+
+# Verificar chave
+if "nome" in pessoa:
+    print("Existe!")
+
+# Iterar
+for chave, valor in pessoa.items():
+    print(f"{chave}: {valor}")
+
+# Apenas chaves ou valores
+chaves = pessoa.keys()
+valores = pessoa.values()</code></div>
+
+            <h3>Dictionary Comprehension</h3>
+            <div class="code-block"><code># Criar dicionário de quadrados
+quadrados = {x: x**2 for x in range(6)}
+# {0: 0, 1: 1, 2: 4, 3: 9, 4: 16, 5: 25}</code></div>
+        </section>
+
+        <section id="classes" class="section">
+            <h2>🏗️ Classes e Programação Orientada a Objetos</h2>
+            
+            <h3>Definindo Classes</h3>
+            <div class="code-block"><code>class Pessoa:
+    # Construtor
+    def __init__(self, nome, idade):
+        self.nome = nome
+        self.idade = idade
+    
+    # Método
+    def apresentar(self):
+        return f"Olá, meu nome é {self.nome} e tenho {self.idade} anos"
+    
+    def fazer_aniversario(self):
+        self.idade += 1
+
+# Criar objeto
+pessoa1 = Pessoa("Maria", 25)
+print(pessoa1.apresentar())
+pessoa1.fazer_aniversario()
+print(pessoa1.idade)  # 26</code></div>
+
+            <h3>Herança</h3>
+            <div class="code-block"><code>class Estudante(Pessoa):
+    def __init__(self, nome, idade, curso):
+        super().__init__(nome, idade)  # Chama construtor da classe pai
+        self.curso = curso
+    
+    def estudar(self):
+        return f"{self.nome} está estudando {self.curso}"
+
+# Criar estudante
+estudante1 = Estudante("João", 20, "Python")
+print(estudante1.apresentar())
+print(estudante1.estudar())</code></div>
+
+            <h3>Atributos de Classe</h3>
+            <div class="code-block"><code>class Carro:
+    # Atributo de classe (compartilhado por todas instâncias)
+    rodas = 4
+    
+    def __init__(self, marca, modelo):
+        # Atributos de instância
+        self.marca = marca
+        self.modelo = modelo
+
+carro1 = Carro("Toyota", "Corolla")
+carro2 = Carro("Honda", "Civic")
+
+print(Carro.rodas)  # 4
+print(carro1.rodas)  # 4</code></div>
+
+            <div class="tip">
+                <strong>💡 Dica:</strong> Use classes para organizar código relacionado e criar objetos reutilizáveis. É essencial para projetos maiores!
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>📚 Funções Built-in Essenciais</h2>
+            
+            <div class="code-block"><code># Input e Output
+nome = input("Digite seu nome: ")
+print("Olá,", nome)
+
+# Conversões
+int(), float(), str(), bool(), list(), tuple(), dict(), set()
+
+# Matemática
+abs(-5)          # Valor absoluto: 5
+max(1, 5, 3)     # Máximo: 5
+min(1, 5, 3)     # Mínimo: 1
+sum([1, 2, 3])   # Soma: 6
+round(3.7)       # Arredonda: 4
+pow(2, 3)        # Potência: 8
+
+# Strings
+len("Python")    # Comprimento: 6
+upper(), lower(), strip(), split(), join()
+
+# Iteráveis
+range(), enumerate(), zip(), map(), filter()
+
+# Outros
+type(), isinstance(), dir(), help()</code></div>
+        </section>
+
+        <section class="section">
+            <h2>🎯 Recursos Avançados</h2>
+            
+            <h3>Try-Except (Tratamento de Erros)</h3>
+            <div class="code-block"><code>try:
+    numero = int(input("Digite um número: "))
+    resultado = 10 / numero
+    print(resultado)
+except ValueError:
+    print("Você não digitou um número válido!")
+except ZeroDivisionError:
+    print("Não é possível dividir por zero!")
+except Exception as e:
+    print(f"Erro: {e}")
+finally:
+    print("Executa sempre, independente de erro")</code></div>
+
+            <h3>Trabalhando com Arquivos</h3>
+            <div class="code-block"><code># Ler arquivo
+with open("arquivo.txt", "r") as arquivo:
+    conteudo = arquivo.read()
+    # ou linha por linha:
+    for linha in arquivo:
+        print(linha)
+
+# Escrever arquivo
+with open("arquivo.txt", "w") as arquivo:
+    arquivo.write("Texto para escrever\n")
+
+# Adicionar ao arquivo
+with open("arquivo.txt", "a") as arquivo:
+    arquivo.write("Adicionar ao final\n")</code></div>
+
+            <h3>Módulos e Imports</h3>
+            <div class="code-block"><code># Importar módulo completo
+import math
+print(math.pi)
+
+# Importar função específica
+from math import sqrt, pow
+print(sqrt(16))
+
+# Importar com alias
+import datetime as dt
+hoje = dt.date.today()
+
+# Módulos úteis
+# math - funções matemáticas
+# random - números aleatórios
+# datetime - datas e horas
+# os - interação com sistema operacional
+# json - trabalhar com JSON
+# requests - requisições HTTP</code></div>
+        </section>
+
+        <footer>
+            <p>🐍 <strong>Tutorial Python Completo</strong> | Continue praticando e explorando!</p>
+            <p>Visite a <a href="https://docs.python.org/pt-br/" target="_blank" style="color: #667eea;">documentação oficial</a> para mais informações</p>
+        </footer>
+    </div>
+</body>
+</html>
